@@ -14,4 +14,12 @@ func main() {
 	window.SetContent(widget.NewLabel("Henlow!"))
 	window.ShowAndRun() //temp pre-compilation
 
+
+
+
+	//---- 
+
+	
+
+
 }
