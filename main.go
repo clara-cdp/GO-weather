@@ -2,24 +2,45 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/app"
-	"fyne.io/fyne/v2/widget"
+	_ "fyne.io/fyne/v2/widget"
 )
 
 type Config struct {
-	App      fyne.App    //Definim que emprara Fyne per construir la GUI de l'App
-	InfoLog  *log.Logger //Definim un Log d'accions
-	ErrorLog *log.Logger //Definim un Log d'errors
+	App        fyne.App    // GUI
+	InfoLog    *log.Logger // Action log
+	ErrorLog   *log.Logger // Error log
+	MainWindow fyne.Window
 }
+
+var myApp Config
 
 func main() {
 
-	myApp := app.New()                  // creating "canvas"
-	window := myApp.NewWindow("My App") // create a window in the canvas (tab)
+	// creating a fyne app
+	fyneApp := app.NewWithID("CiberArts.ecoVeggieApp")
+	myApp.App = fyneApp
 
-	window.SetContent(widget.NewLabel("Henlow!"))
-	window.ShowAndRun() //temp pre-compilation
+	//creating app logs
+	myApp.InfoLog = log.New(os.Stdout, "INFO\t", log.Ldate|log.Ltime)        // info logs
+	myApp.ErrorLog = log.New(os.Stdout, "ERROR\t", log.Ldate|log.Lshortfile) // error logs
 
+	//data connection
+
+	//data repo
+
+	//create and define fyne window
+	win := fyneApp.NewWindow("Eco Veggie Patch")
+	myApp.MainWindow = fyneApp.NewWindow("Eco Hort App")
+	myApp.MainWindow.Resize(fyne.NewSize(800, 500)) // window width
+	myApp.MainWindow.SetFixedSize(true)
+	myApp.MainWindow.SetMaster()
+
+	myApp.makeUI() //greatin graphic interface with content
+
+	//show and tell(execute, really)
+	win.ShowAndRun()
 }
