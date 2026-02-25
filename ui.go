@@ -1,5 +1,5 @@
 package main
 
-func (app *config) makeUI() {
+func (app *Config) makeUI() {
 
 }

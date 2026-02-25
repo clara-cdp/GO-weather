@@ -33,14 +33,13 @@ func main() {
 	//data repo
 
 	//create and define fyne window
-	win := fyneApp.NewWindow("Eco Veggie Patch")
-	myApp.MainWindow = fyneApp.NewWindow("Eco Hort App")
+	myApp.MainWindow = fyneApp.NewWindow("Eco Veggie Patch")
 	myApp.MainWindow.Resize(fyne.NewSize(800, 500)) // window width
 	myApp.MainWindow.SetFixedSize(true)
 	myApp.MainWindow.SetMaster()
 
-	myApp.makeUI() //greatin graphic interface with content
+	myApp.makeUI() // graphic interface with content
 
 	//show and tell(execute, really)
-	win.ShowAndRun()
+	myApp.MainWindow.ShowAndRun()
 }
