@@ -10,7 +10,7 @@ import (
 )
 
 type FirstRequest struct {
-	url    string       `json:"datos"`
+	Url    string       `json:"datos"`
 	Client *http.Client // connetion pointer
 }
 
