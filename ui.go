@@ -22,11 +22,19 @@ func (app *Config) makeUI() {
 
 	toolbar := app.getToolBar(app.MainWindow)
 
+	/*----------------------------------------------*/
+
+	contentTabOne := app.forecastTab()
 	//tabs menu
 	tabs := container.NewAppTabs(
-		container.NewTabItemWithIcon("forecast", theme.HomeIcon(), canvas.NewText("hellow from the other side", nil)),
+		container.NewTabItemWithIcon("forecast", theme.HomeIcon(), contentTabOne),
 		container.NewTabItemWithIcon("aemet forecast", theme.InfoIcon(), canvas.NewText("la la land", nil)),
 	)
+
+	//tabs
+	tabs.SetTabLocation(container.TabLocationTop)
+
+	/*------------------------------------------------*/
 	finalContainer := container.NewVBox(dataContainer, toolbar, tabs)
 	app.MainWindow.SetContent(finalContainer)
 

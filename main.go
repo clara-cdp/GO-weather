@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"net/http"
 	"os"
 
 	"fyne.io/fyne/v2"
@@ -10,11 +11,13 @@ import (
 )
 
 type Config struct {
-	App           fyne.App    // GUI
-	InfoLog       *log.Logger // Action log
-	ErrorLog      *log.Logger // Error log
-	MainWindow    fyne.Window
-	DataContainer *fyne.Container
+	App            fyne.App    // GUI
+	InfoLog        *log.Logger // Action log
+	ErrorLog       *log.Logger // Error log
+	MainWindow     fyne.Window
+	DataContainer  *fyne.Container
+	HTTPClient     http.Client // save url request
+	ClimateGraphic *fyne.Container
 }
 
 var myApp Config
