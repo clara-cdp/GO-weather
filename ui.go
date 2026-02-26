@@ -48,7 +48,6 @@ func (app *Config) makeUI() {
 			})
 		}
 	}()
-
 }
 
 func (myApp *Config) updateClimateData() {
