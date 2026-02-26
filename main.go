@@ -10,10 +10,11 @@ import (
 )
 
 type Config struct {
-	App        fyne.App    // GUI
-	InfoLog    *log.Logger // Action log
-	ErrorLog   *log.Logger // Error log
-	MainWindow fyne.Window
+	App           fyne.App    // GUI
+	InfoLog       *log.Logger // Action log
+	ErrorLog      *log.Logger // Error log
+	MainWindow    fyne.Window
+	DataContainer *fyne.Container
 }
 
 var myApp Config

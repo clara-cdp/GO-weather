@@ -89,25 +89,25 @@ type Prediccion struct {
 }
 
 type Daily struct {
-	RainProbability int       `json:"probPrecipitacion"`
-	MaxTemperature  int       `json:"maxima"`
-	MinTemperature  int       `json:"minima"`
-	RelHumidity     int       `json:"humedadRelativa"`
-	Time            time.Time `json:"-"`
+	PrecipitationProbability int       `json:"probPrecipitacion"`
+	MaxTemperature           int       `json:"maxima"`
+	MinTemperature           int       `json:"minima"`
+	RelHumidity              int       `json:"humedadRelativa"`
+	Time                     time.Time `json:"-"`
 }
 
 func (daily *Daily) ObtainInfo() (*Daily, error) {
-	url, _ := firstRequest()
-	values, err := secondRequest(url)
+	Url, _ := firstRequest()
+	values, err := secondRequest(Url)
 	return values, err
 }
 
 func firstRequest() (string, error) {
 
 	//AEMET
-	url := "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/08001/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDbGFyaWFubmUuY2RwQGdtYWlsLmNvbSIsImp0aSI6ImY2MjI4ZDU5LTFkNmMtNDgzZi1hNjVlLTA0ZTBkNTc2MDM3MyIsImlzcyI6IkFFTUVUIiwiaWF0IjoxNzcyMDI5ODI4LCJ1c2VySWQiOiJmNjIyOGQ1OS0xZDZjLTQ4M2YtYTY1ZS0wNGUwZDU3NjAzNzMiLCJyb2xlIjoiIn0.emhtTDqHKssR-PoUiHWf-gWVhCRUKz_vr7I9y95zrnQ"
+	Url := "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/08001/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDbGFyaWFubmUuY2RwQGdtYWlsLmNvbSIsImp0aSI6ImY2MjI4ZDU5LTFkNmMtNDgzZi1hNjVlLTA0ZTBkNTc2MDM3MyIsImlzcyI6IkFFTUVUIiwiaWF0IjoxNzcyMDI5ODI4LCJ1c2VySWQiOiJmNjIyOGQ1OS0xZDZjLTQ4M2YtYTY1ZS0wNGUwZDU3NjAzNzMiLCJyb2xlIjoiIn0.emhtTDqHKssR-PoUiHWf-gWVhCRUKz_vr7I9y95zrnQ"
 
-	request, _ := http.NewRequest("GET", url, nil)
+	request, _ := http.NewRequest("GET", Url, nil)
 	request.Header.Add("cache-contrl", "no-cache")
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {
@@ -129,13 +129,13 @@ func firstRequest() (string, error) {
 		log.Println(("json unmarshall error"))
 		return "", err
 	}
-	return firstRequest.url, err
+	return firstRequest.Url, err
 
 }
 
-func secondRequest(url string) (*Daily, error) {
+func secondRequest(Url string) (*Daily, error) {
 
-	request, _ := http.NewRequest("GET", url, nil)
+	request, _ := http.NewRequest("GET", Url, nil)
 	request.Header.Add("cache-contrl", "no-cache")
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {
@@ -169,11 +169,11 @@ func secondRequest(url string) (*Daily, error) {
 	//result := []int{precipitation, maxTemp, minTemp, humidity}
 
 	var result = Daily{
-		RainProbability: precipitation,
-		MaxTemperature:  maxTemp,
-		MinTemperature:  minTemp,
-		RelHumidity:     humidity,
-		Time:            time.Now(),
+		PrecipitationProbability: precipitation,
+		MaxTemperature:           maxTemp,
+		MinTemperature:           minTemp,
+		RelHumidity:              humidity,
+		Time:                     time.Now(),
 	}
 
 	return &result, err
