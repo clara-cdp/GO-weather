@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/theme"
@@ -37,5 +38,16 @@ func (app *Config) makeUI() {
 	/*------------------------------------------------*/
 	finalContainer := container.NewVBox(dataContainer, toolbar, tabs)
 	app.MainWindow.SetContent(finalContainer)
+
+}
+
+func (myApp *Config) updateClimateData() {
+	precipitation, maxTemp, minTemp, humidity := myApp.getClimaText()
+	myApp.ClimateGraphic.Objects = []fyne.CanvasObject{precipitation, maxTemp, minTemp, humidity}
+	myApp.ClimateGraphic.Refresh()
+
+	graphic := myApp.obtainingGraphics()
+	myApp.ClimateGraphic.Objects = []fyne.CanvasObject{graphic}
+	myApp.ClimateGraphic.Refresh()
 
 }
