@@ -12,7 +12,7 @@ var (
 
 type repository interface {
 	Migrate() error
-	insertRegistre(record Record) (*Record, error)
+	insertRecord(record Record) (*Record, error)
 	ViewRecords() ([]Record, error)
 	ViewOneRecord(id int64) (*Record, error)
 	UpdateRecord(id int64, newRecord Record) error
