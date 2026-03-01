@@ -27,10 +27,10 @@ func (myApp *Config) getClimaText() (*canvas.Text, *canvas.Text, *canvas.Text, *
 		if weatherForecast.PrecipitationProbability < 50 {
 			hue = color.NRGBA{R: 180, G: 0, B: 0, A: 255}
 		}
-		precipitationText := fmt.Sprintf("Precipitation Probability :%d%", weatherForecast.PrecipitationProbability)
+		precipitationText := fmt.Sprintf("Precipitation Probability :%d%%", weatherForecast.PrecipitationProbability)
 		maxTempText := fmt.Sprintf("Max. Temperature: %d", weatherForecast.MaxTemperature)
 		tempMinTxt := fmt.Sprintf("Min. Temperature: %d", weatherForecast.MinTemperature)
-		humidityText := fmt.Sprintf("Humidity: %d%", weatherForecast.RelHumidity)
+		humidityText := fmt.Sprintf("Humidity: %d%%", weatherForecast.RelHumidity)
 
 		precipitation = canvas.NewText(precipitationText, hue)
 		maxTemp = canvas.NewText(maxTempText, nil)

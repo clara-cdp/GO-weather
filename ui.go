@@ -61,3 +61,10 @@ func (myApp *Config) updateClimateData() {
 	myApp.ClimateGraphic.Refresh()
 
 }
+
+/*
+func (myApp *Config) refreshRecordsTable() {
+	myApp.Records = myApp.getRecordsTab()
+	myApp.RecordsTable.Refresh()
+
+}*/

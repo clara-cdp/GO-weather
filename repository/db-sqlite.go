@@ -18,8 +18,8 @@ func NewSQLiteRepository(db *sql.DB) *SQLiteRepository {
 
 func (repository *SQLiteRepository) Migrate() error {
 	myQuery := `
-	CREATE table if not exists records(
-	id int primary key autoincremment,
+	CREATE TABLE if not exists records(
+	id integer primary key AUTOINCREMENT,
 	record_date integer not null,
 	precipitation integer not null,
 	max_temperature integer not null,
@@ -31,7 +31,7 @@ func (repository *SQLiteRepository) Migrate() error {
 }
 
 func (repository *SQLiteRepository) insertRecord(record Record) (*Record, error) {
-	myQuery := "INSERT INTO record (record_date, precipitation,max_temperature,min_temperature, humidity)values(?,?,?,?,?)"
+	myQuery := "INSERT INTO records (record_date, precipitation, max_temperature, min_temperature, humidity) values (?,?,?,?,?)"
 
 	response, err := repository.Conn.Exec(myQuery, record.Date.Unix(), record.Precipitation, record.MaxTemp, record.MinTemp, record.Humidity)
 	if err != nil {
@@ -44,25 +44,25 @@ func (repository *SQLiteRepository) insertRecord(record Record) (*Record, error)
 	}
 
 	record.ID = id
-
 	return &record, nil
 }
 
 func (repository *SQLiteRepository) ViewAllRecords() ([]Record, error) {
-	myQuery := `SELECT id, record_date, precipitation, max_temperature, min_temperature, humidity 
-	FROM records ORDER BY record_date`
+	myQuery := "SELECT id, record_date, precipitation, max_temperature, min_temperature, humidity FROM records ORDER BY record_date"
 
 	rows, err := repository.Conn.Query(myQuery)
 	if err != nil {
-		return nil, errDeleteFailed
+		return nil, err
 	}
 
 	defer rows.Close()
-	var records []Record
+
+	var allRecords []Record
+
 	for rows.Next() {
 		var column Record
 		var unixTime int64
-		rows.Scan(
+		err := rows.Scan(
 			&column.ID,
 			&unixTime,
 			&column.Precipitation,
@@ -74,24 +74,24 @@ func (repository *SQLiteRepository) ViewAllRecords() ([]Record, error) {
 			return nil, err
 		}
 		column.Date = time.Unix(unixTime, 0)
-		records = append(records, column)
+		allRecords = append(allRecords, column)
 	}
-	return records, nil
+	return allRecords, nil
 }
 
 func (repository *SQLiteRepository) ViewOneRecord(id int64) (*Record, error) {
 
-	err := errors.New("id does not exist")
+	/*err := errors.New("id does not exist")
 	if id == 0 {
 		return nil, err
-	}
+	}*/
 
-	row := repository.Conn.QueryRow("SELECT id, record_date, precipitation, max_temperature, min_temperature, humidity"+
-		"FROM records WHERE id = ?", id)
+	row := repository.Conn.QueryRow("SELECT id, record_date, precipitation, max_temperature, min_temperature, humidity FROM records WHERE id = ?", id)
+
 	var column Record
 	var unixTime int64
 
-	row.Scan(
+	err := row.Scan(
 		&column.ID,
 		&unixTime,
 		&column.Precipitation,
@@ -99,6 +99,7 @@ func (repository *SQLiteRepository) ViewOneRecord(id int64) (*Record, error) {
 		&column.MinTemp,
 		&column.Humidity,
 	)
+
 	if err != nil {
 		return nil, err
 	}
@@ -115,11 +116,10 @@ func (repository *SQLiteRepository) UpdateRecord(id int64, newRecord Record) err
 		return err
 	}
 
-	myQuery := "UPDATE records set record_date = ?, precipitation = ?, max_temperature =? , min_temperature = ?, humidity = ?" +
-		"WHERE id = ?"
+	myQuery := "UPDATE records SET record_date = ?, precipitation = ?, max_temperature =? , min_temperature = ?, humidity = ? WHERE id = ?"
 
-	response, err := repository.Conn.Exec(myQuery, newRecord.Date.Unix(), newRecord.Precipitation, newRecord.MaxTemp,
-		newRecord.MinTemp, newRecord.MinTemp, newRecord.Humidity)
+	response, err := repository.Conn.Exec(myQuery, newRecord.Date.Unix(), newRecord.Precipitation, newRecord.MaxTemp, newRecord.MinTemp, newRecord.Humidity, id)
+
 	if err != nil {
 		return err
 	}
@@ -128,6 +128,7 @@ func (repository *SQLiteRepository) UpdateRecord(id int64, newRecord Record) err
 	if err != nil {
 		return err
 	}
+
 	if rowNumber == 0 {
 		return errUpdateFailed
 	}
