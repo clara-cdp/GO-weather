@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"image"
 	"image/png"
 	"io"
@@ -19,6 +20,7 @@ func (myApp *Config) forecastTab() *fyne.Container {
 	graphic := myApp.obtainingGraphics()
 	graphicContainer := container.NewVBox(graphic)
 	myApp.ClimateGraphic = graphicContainer
+
 	return graphicContainer
 }
 
@@ -29,27 +31,25 @@ func (myApp *Config) obtainingGraphics() *canvas.Image {
 	var img *canvas.Image
 
 	if err != nil {
-		//error image
 		img = canvas.NewImageFromResource(resourceNodisponiblePng) //from bundle.go
 	} else {
-		// updated image
 		img = canvas.NewImageFromFile("pronostic.png")
 	}
 	img.SetMinSize(fyne.Size{
 		Width:  770,
 		Height: 480,
 	})
+	img.FillMode = canvas.ImageFillOriginal
 	return img
 }
 
-//  remote images dawnload
-
+// remote images download
 func (myApp *Config) downloadFiles(url string, fileName string) error {
 	response, err := myApp.HTTPClient.Get(url)
 	if err != nil {
 		return err
 	}
-	if response.StatusCode != 200 { //200 -> all cool!
+	if response.StatusCode != 200 {
 		return errors.New("wrong code received")
 	}
 
@@ -65,7 +65,7 @@ func (myApp *Config) downloadFiles(url string, fileName string) error {
 	}
 
 	//Obtaining output
-	file, err := os.Create("./" + fileName)
+	file, err := os.Create(fmt.Sprintf("./%s" + fileName))
 	if err != nil {
 		return err
 	}

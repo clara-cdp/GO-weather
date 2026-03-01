@@ -25,9 +25,8 @@ func (app *Config) makeUI() {
 
 	toolbar := app.getToolBar(app.MainWindow)
 
-	/*----------------------------------------------*/
-
 	contentTabOne := app.forecastTab()
+
 	//tabs menu
 	tabs := container.NewAppTabs(
 		container.NewTabItemWithIcon("forecast", theme.HomeIcon(), contentTabOne),
@@ -37,7 +36,6 @@ func (app *Config) makeUI() {
 	//tabs
 	tabs.SetTabLocation(container.TabLocationTop)
 
-	/*------------------------------------------------*/
 	finalContainer := container.NewVBox(dataContainer, toolbar, tabs)
 	app.MainWindow.SetContent(finalContainer)
 

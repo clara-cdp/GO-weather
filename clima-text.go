@@ -12,8 +12,9 @@ func (myApp *Config) getClimaText() (*canvas.Text, *canvas.Text, *canvas.Text, *
 
 	var forecast Daily
 	var precipitation, maxTemp, minTemp, humidity *canvas.Text
+
 	weatherForecast, err := forecast.ObtainInfo()
-	fmt.Println(weatherForecast)
+	//fmt.Println(weatherForecast)
 	if err != nil {
 
 		gray := color.NRGBA{R: 155, G: 155, B: 155, A: 255}
