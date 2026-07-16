@@ -1,0 +1,11 @@
+.git
+.gitignore
+README.md
+nodisponible.png
+pronostic.png
+sql.db
+tmp
+dist
+bin
+*.exe
+*.test
