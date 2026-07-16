@@ -7,7 +7,6 @@ import (
 	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/theme"
-	_ "golang.org/x/sys/windows"
 )
 
 func (app *Config) makeUI() {
